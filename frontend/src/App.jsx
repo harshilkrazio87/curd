@@ -84,41 +84,38 @@ function App() {
     <div class="todo-app">
       <h1>curd App</h1>
       <div class="task-input">
-        <input
-          type="text"
-          value={task}
-          onChange={(e) => setTask(e.target.value)}
-          placeholder="Add new task"
-        />
-        <button class="add-btn" onClick={addTask}>
-          Add
+        {editingId ? (
+            <input
+              type="text"
+              value={editText}
+              onChange={(e) => setEditText(e.target.value)}
+              onKeyDown={editKeyDown}
+            />
+        ) : (
+          <input
+            type="text"
+            value={task}
+            onChange={(e) => setTask(e.target.value)}
+            placeholder="Add new task"
+            onKeyPress={addTaskOnEnter}
+          />
+        )}    
+        <button onClick={editingId ? saveEdit : addTask}>
+          {editingId ? "Save" : "Add"}
         </button>
       </div>
       <ul class="task-list">
         {tasks.map((t) => (
           <li key={t._id}>
-            {editingId === t._id ? (
-              <div className="edit-mode">
-                <input
-                  type="text"
-                  value={editText}
-                  onChange={(e) => setEditText(e.target.value)}
-                  onKeyDown={editKeyDown}
-                />
-              </div>
-            ) : (
-              <>
-                <span>{t.name}</span>
-                <div className="actions">
-                  <button className="edit" onClick={() => startEdit(t)}>
-                    Edit
-                  </button>
-                  <button className="delete" onClick={() => deleteTask(t._id)}>
-                    Delete
-                  </button>
-                </div>
-              </>
-            )}
+            <span>{t.name}</span>
+            <div className="actions">
+              <button className="edit" onClick={() => startEdit(t)}>
+                Edit
+              </button>
+              <button className="delete" onClick={() => deleteTask(t._id)}>
+                Delete
+              </button>
+            </div>{" "}
           </li>
         ))}
       </ul>
@@ -127,3 +124,30 @@ function App() {
 }
 
 export default App;
+
+//  {tasks.map((t) => (
+//     <li key={t._id}>
+//       {editingId === t._id ? (
+//         <div className="edit-mode">
+//           <input
+//             type="text"
+//             value={editText}
+//             onChange={(e) => setEditText(e.target.value)}
+//             onKeyDown={editKeyDown}
+//           />
+//         </div>
+//       ) : (
+//         <>
+//           <span>{t.name}</span>
+//           <div className="actions">
+//             <button className="edit" onClick={() => startEdit(t)}>
+//               Edit
+//             </button>
+//             <button className="delete" onClick={() => deleteTask(t._id)}>
+//               Delete
+//             </button>
+//           </div>
+//         </>
+//       )}
+//     </li>
+//   ))}
